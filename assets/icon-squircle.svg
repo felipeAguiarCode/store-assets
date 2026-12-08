@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <!--
+    Modelo de ícone "estilo macOS" (squircle com espessura, gradiente, luz e símbolo em cerâmica).
+    É o ícone aprovado do My Dump Studio. Para outro projeto:
+      1. Troque as cores de #case, #light e #edge pela paleta da marca (base escura + um tom de luz).
+      2. Substitua o conteúdo de <g id="symbol"> por UM símbolo minimalista que represente o app
+         (câmera, controle, terminal, nota...). Mantenha-o dentro de ~110..400 e com sombra por baixo.
+      3. SEM TEXTO: nada de <text>, letras, siglas ou monogramas (make_icons.mjs recusa <text>).
+    Gere os PNGs com: node <skill>/scripts/make_icons.mjs icone.svg .store/icons
+    Os cantos fora do squircle ficam transparentes (o validador confere).
+  -->
+  <defs>
+    <path id="tile" d="M174 42h164c92 0 132 43 132 132v164c0 89-40 132-132 132H174C82 470 42 427 42 338V174C42 85 82 42 174 42Z"/>
+    <linearGradient id="case" x1="8%" y1="0%" x2="90%" y2="100%">
+      <stop stop-color="#724480"/>
+      <stop offset=".41" stop-color="#32203f"/>
+      <stop offset=".73" stop-color="#241629"/>
+      <stop offset="1" stop-color="#512137"/>
+    </linearGradient>
+    <radialGradient id="light" cx="91%" cy="100%" r="72%">
+      <stop stop-color="#cd597b" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#8e355b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="6%" y1="0%" x2="94%" y2="100%">
+      <stop stop-color="#ecc6ef" stop-opacity=".85"/>
+      <stop offset=".48" stop-color="#8d5d95" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#ffc1b1" stop-opacity=".75"/>
+    </linearGradient>
+    <!-- materiais do símbolo -->
+    <linearGradient id="ceramic" x1="0%" y1="0%" x2="79%" y2="100%">
+      <stop stop-color="#fffaf5"/>
+      <stop offset=".48" stop-color="#f3e5ed"/>
+      <stop offset="1" stop-color="#c69bac"/>
+    </linearGradient>
+    <linearGradient id="barrel" x1="0%" y1="0%" x2="97%" y2="100%">
+      <stop stop-color="#594261"/>
+      <stop offset=".55" stop-color="#21192b"/>
+      <stop offset="1" stop-color="#4a2a41"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#dcb9d7"/>
+      <stop offset=".51" stop-color="#6e4e77"/>
+      <stop offset="1" stop-color="#bc779a"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="37%" cy="34%" r="67%">
+      <stop stop-color="#635384"/>
+      <stop offset=".51" stop-color="#302642"/>
+      <stop offset="1" stop-color="#1b1425"/>
+    </radialGradient>
+    <path id="body" d="M190 178l17-23q8-11 23-11h52q15 0 23 11l17 23h33c25 0 42 17 42 42v104c0 25-17 42-42 42H157c-25 0-42-17-42-42V220c0-25 17-42 42-42Z"/>
+  </defs>
+
+  <!-- espessura: duas cópias deslocadas por baixo -->
+  <use href="#tile" fill="#120c17" opacity=".32" transform="translate(0 9)"/>
+  <use href="#tile" fill="#251629" transform="translate(0 4)"/>
+  <!-- face: gradiente diagonal + luz no canto + borda em gradiente -->
+  <use href="#tile" fill="url(#case)"/>
+  <use href="#tile" fill="url(#light)" stroke="url(#edge)" stroke-width="3"/>
+
+  <g id="symbol">
+    <!-- exemplo: câmera minimalista (troque por um símbolo do seu app) -->
+    <use href="#body" fill="#190e21" opacity=".42" transform="translate(0 10)"/>
+    <rect x="139" y="158" width="43" height="30" rx="9" fill="#d7a3b7"/>
+    <use href="#body" fill="url(#ceramic)" stroke="#fff0f5" stroke-width="2"/>
+    <circle cx="352" cy="219" r="11" fill="#b74468"/>
+    <circle cx="256" cy="271" r="73" fill="#a47b9b"/>
+    <circle cx="256" cy="267" r="73" fill="url(#barrel)"/>
+    <circle cx="256" cy="267" r="56" fill="url(#glass)" stroke="url(#bezel)" stroke-width="7"/>
+    <circle cx="256" cy="267" r="32" fill="#22192e" stroke="#79638d" stroke-opacity=".62" stroke-width="3"/>
+    <circle cx="238" cy="248" r="11" fill="#eadbff" opacity=".88"/>
+  </g>
+</svg>
